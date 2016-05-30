@@ -38,11 +38,20 @@ TypeDefinition ::= DomainDefinition | EnumerateDefinition
 ```
 `TypeDefinition` contains the definition of user-named domains: <i>type-domains</i>  (`DomainDefinition`) and <i>enumerative domains</i> (`EnumerateDefinition`).
 
+
 ```ANTLR
 DomainDefinition ::= 'domain' IdDomain ('of' DomainParameterDefinition)? InitialDomainDefinition?
-InitialDomainDefinition ::= 'initially' '{' Literal (',' Literal )* '}' /* Literal is a tuple with the same arity as the corresponding ParameterDefinition, probably a 1-ary tuple */
+```  
+`IdDomain` is the name of the user-named domain. 'DomainParameterDefinition' identifies the structure of the elements of the declared domain. 'InitialDomainDefinition' is the initial set of values in the defined domain, elements can be imported from a possibly infinite reserve by means of extend rules.
+
+```ANTLR
+InitialDomainDefinition ::= 'initially' '{' Literal (',' Literal )* '}' 
+```  
+
+```ANTLR
 EnumerateDefinition ::= 'enum' Id '=' '{' EnumTerm (',' EnumTerm )* '}'
 ```  
+
 
 The terminals in UASM language are:
 ```ANTLR
