@@ -30,17 +30,19 @@ Body ::= Definition* ('exec' IdRule)?
 ```ANTLR
 Definition ::= TypeDefinition | FunctionDefinition | RuleDefinition
 ```
-`Definition` section contains `TypeDefinition `, `FunctionDefinition ` and `RuleDefinition`.
+`Definition` section contains `TypeDefinition`, `FunctionDefinition` and `RuleDefinition`.
 
 
 ```ANTLR
 TypeDefinition ::= DomainDefinition | EnumerateDefinition
+```
+`TypeDefinition` contains the definition of user-named domains: <i>type-domains</i>  (`DomainDefinition`) and <i>enumerative domains</i> (`EnumerateDefinition`).
+
+```ANTLR
 DomainDefinition ::= 'domain' IdDomain ('of' DomainParameterDefinition)? InitialDomainDefinition?
 InitialDomainDefinition ::= 'initially' '{' Literal (',' Literal )* '}' /* Literal is a tuple with the same arity as the corresponding ParameterDefinition, probably a 1-ary tuple */
 EnumerateDefinition ::= 'enum' Id '=' '{' EnumTerm (',' EnumTerm )* '}'
-```
-
-  
+```  
 
 The terminals in UASM language are:
 ```ANTLR
