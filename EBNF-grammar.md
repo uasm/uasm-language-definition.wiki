@@ -3,7 +3,7 @@ The syntax of UASM language is written using EBNF notation.
 Note that, to write an ASM model of a system, the file containing the ASM spec must contain a single ASM structure definition and take the `.uasm` extension (e.g. MyUASMModel.uasm).
 
 ## Structure of an ASM
-An ASM model is structured into two sections: an `Id`, an `Header` and a `Body`. 
+An ASM model is structured into three sections: an `Id`, an `Header` and a `Body`. 
 ```ANTLR
 Asm ::= ( 'asm' | 'asmmodule' ) Id Header Body
 ```
